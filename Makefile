@@ -14,7 +14,7 @@ all:
 	gcc -o $(B_NAME) $(PATH)$(P_NAME).c $(PATH)main.c -L lib/my -lmy
 	make --file lib/my/Makefile fclean
 clean:
-	find . -type f -iname "*.o" -delete
+	find -type f -iname "*.o" -delete
 fclean: clean
 	rm -f $(B_NAME)
 re: fclean all

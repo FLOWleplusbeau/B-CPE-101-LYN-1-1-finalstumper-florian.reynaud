@@ -15,7 +15,7 @@ build:
 	mkdir -p include
 	cp lib/my/$(HEADER_NAME) include/$(HEADER_NAME)
 clean:
-	find -type f -iname "*.o" -delete
+	rm lib/my/*.o
 fclean: clean
 	rm lib/my/libmy.a lib/libmy.a
 re: fclean build
