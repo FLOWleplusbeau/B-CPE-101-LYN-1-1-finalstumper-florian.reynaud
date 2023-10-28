@@ -6,17 +6,18 @@
 */
 
 #include <unistd.h>
-#include "rush3.h"
-#define BUFF_SIZE 4096;
+#include "../include/rush3.h"
 
-int main()
-    {
-    char buff[BUFF_SIZE + 1];
+int main(void)
+{
+    const int buff_size = 4096;
+    char buff[buff_size + 1];
     int offset = 0;
-    int len ;
+    int len = read(0 , buff + offset , buff_size - offset));
 
-    while ((len = read(0 , buff + offset , BUFF_SIZE - offset)) > 0)
+    while (len > 0){
         offset = offset + len ;
+    }
     buff[offset] = '\0';
     if (len < 0)
         return 84;
