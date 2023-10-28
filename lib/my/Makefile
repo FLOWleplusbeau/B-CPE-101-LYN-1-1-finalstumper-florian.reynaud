@@ -5,13 +5,13 @@
 ## Makefile
 ##
 
-SRC	= 	$(wildcard	*.c)
+SRC	= 	$(wildcard lib/my/*.c)
 
 OBJ	=	$(SRC:.c=.o)
 
 NAME	=	libmy.a
 
-all:	build	cp_myh clean
+all:	build	cp_myh	clean
 
 build:	$(OBJ)
 	ar	rc	$(NAME)	lib/my/*.o
