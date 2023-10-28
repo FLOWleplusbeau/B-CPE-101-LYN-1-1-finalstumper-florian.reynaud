@@ -10,8 +10,8 @@
 static int get_height(char *str)
 {
     int len = 0;
-    int i;
-    for (i = 0; str[i] != '\0'; i++){
+
+    for (int i = 0; str[i] != '\0'; i++) {
         if (str[i] == '\n') {
             len++;
         }
@@ -22,8 +22,8 @@ static int get_height(char *str)
 static int get_width(char *str)
 {
     int len = 0;
-    int i;
-    for (i = 0; str[i] != '\n' && str[i] != '\0'; i++){
+
+    for (int i = 0; str[i] != '\n' && str[i] != '\0'; i++) {
         len++;
     }
     return len;
