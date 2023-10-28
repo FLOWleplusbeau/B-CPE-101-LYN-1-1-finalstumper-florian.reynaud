@@ -1,26 +1,21 @@
 ##
 ## EPITECH PROJECT, 2023
-## B-CPE-100-LYN-1-1-cpoolday10-florian.reynaud
+## delivery
 ## File description:
 ## Makefile
 ##
 
-SRC	= 	$(wildcard	*.c)
-
-OBJ	=	$(SRC:.c=.o)
-
-NAME	=	libmy.a
-
-all:	build	cp_myh
-
-build:	$(OBJ)
-	ar	rc	$(NAME)	*.o
-
-cp_myh:
-	cp my.h	../../include/
-
+LIBRARY_NAME = libmy.a
+HEADER_NAME = my.h
+build:
+	gcc -c lib/my/*.c
+	ar rcs lib/my/$(LIBRARY_NAME) *.o
+	cp lib/my/$(LIBRARY_NAME) lib/$(LIBRARY_NAME)
+	mkdir -p include
+	cp lib/my/$(HEADER_NAME) include/$(HEADER_NAME)
+	make clean
 clean:
-	rm	-f	$(OBJ)
-
-fclean:	clean
-	rm	-f	$(NAME)
+	find -type f -iname "*.o" -delete
+fclean: clean
+	rm lib/my/libmy.a lib/libmy.a
+re: fclean build

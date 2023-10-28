@@ -13,10 +13,11 @@ int main(void)
     const int buff_size = 4096;
     char buff[buff_size + 1];
     int offset = 0;
-    int len = read(0 , buff + offset , buff_size - offset));
+    int len = read(0 , buff + offset , buff_size - offset);
 
     while (len > 0){
-        offset = offset + len ;
+        offset = offset + len;
+        len = read(0 , buff + offset , buff_size - offset);
     }
     buff[offset] = '\0';
     if (len < 0)
