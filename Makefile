@@ -13,7 +13,8 @@ all:
 clean:
 	make --file lib/my/Makefile clean
 
-fclean:	clean
+fclean:
+	make --file lib/my/Makefile fclean
 	rm -f rush3
 
 re:	fclean	all

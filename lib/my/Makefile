@@ -18,10 +18,10 @@ build:	$(OBJ)
 	mv $(NAME) lib/my/
 
 cp_myh:
-	cp my.h	../../include/
+	cp my.h	include/
 
 clean:
 	rm	-f	$(OBJ)
 
 fclean:	clean
-	rm	-f	$(NAME)
+	rm	-f	lib/my/$(NAME)
