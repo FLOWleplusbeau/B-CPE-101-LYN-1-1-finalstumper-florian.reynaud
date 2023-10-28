@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2023
+** B-CPE-101-LYN-1-1-finalstumper-florian.reynaud
+** File description:
+** main
+*/
+
 #include <unistd.h>
 #include "rush3.h"
 #define BUFF_SIZE 4096;
