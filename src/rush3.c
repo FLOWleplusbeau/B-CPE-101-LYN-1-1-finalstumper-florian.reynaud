@@ -12,7 +12,7 @@ static int get_height(char *str)
     int len = 0;
     int i;
     for (i = 0; str[i] != '\0'; i++){
-        if (str[i] == '\n'){
+        if (str[i] == '\n') {
             len++;
         }
     }
@@ -91,4 +91,3 @@ void rush3(char *str)
     my_putchar('\n');
     return;
 }
-

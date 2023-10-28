@@ -5,13 +5,13 @@
 ## Makefile
 ##
 
-BIN_NAME = rush3
-PROGRAM_NAME = rush3
-PROGRAM_PATH = src/
+B_NAME = rush3
+P_NAME = rush3
+PATH = src/
 
 all:
 	make --file lib/my/Makefile build
-	gcc -o $(BIN_NAME) $(PROGRAM_PATH)$(PROGRAM_NAME).c $(PROGRAM_PATH)main.c -L lib/my -lmy
+	gcc -o $(B_NAME) $(PATH)$(P_NAME).c $(PATH)main.c -L lib/my -lmy
 	make --file lib/my/Makefile fclean
 clean:
 	find . -type f -iname "*.o" -delete
