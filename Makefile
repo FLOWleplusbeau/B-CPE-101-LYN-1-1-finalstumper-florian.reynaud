@@ -16,5 +16,5 @@ all:
 clean:
 	find . -type f -iname "*.o" -delete
 fclean: clean
-	rm -f $(BIN_NAME)
+	rm -f $(B_NAME)
 re: fclean all
