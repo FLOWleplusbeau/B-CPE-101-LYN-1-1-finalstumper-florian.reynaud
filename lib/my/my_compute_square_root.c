@@ -1,23 +1,21 @@
 /*
 ** EPITECH PROJECT, 2023
-** source
+** Untitled (Workspace)
 ** File description:
-** my_compute_square_root
+** my_compute_square_root.c
 */
 
 int my_compute_square_root(int nb)
 {
-    int x = 1;
-    int square_root = 0;
+    int res = 1;
 
-    while (nb > 0){
-        nb -= x;
-        square_root++;
-        x += 2;
+    if (nb == 0)
+    return 0;
+    if (nb == 1)
+    return 1;
+    for (; res <= nb / 2; res++) {
+        if (res * res == nb)
+            return res;
     }
-    if (nb < 0){
-        return (0);
-    } else {
-        return (square_root);
-    }
+    return 0;
 }

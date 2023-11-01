@@ -1,33 +1,22 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
+** Untitled (Workspace)
 ** File description:
-** my_strncpy
+** my_strncpy.c
 */
-#include <stdio.h>
-
-static int size1(char const *str)
-{
-    int i = 0;
-
-    while (str[i] != '\0') {
-        i++;
-    }
-    return (i);
-}
 
 char *my_strncpy(char *dest, char const *src, int n)
 {
-    int size = size1(src);
-    char c;
+    int i = 0;
+    int len;
 
-    for (int i = 0; n > 0; i++) {
-        c = src[i];
-        dest[i] = c;
-        n--;
+    for (len = 0; src[len] != '\0'; len++);
+    while (i < n) {
+        dest[i] = src[i];
+        i++;
     }
-    if (n > size) {
-        dest[size] = '\0';
+    if (n > len) {
+        dest[i] = '\0';
     }
     return dest;
 }

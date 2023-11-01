@@ -1,19 +1,19 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
+** Untitled (Workspace)
 ** File description:
-** my_strupcase
+** my_strupcase.c
 */
 
 char *my_strupcase(char *str)
 {
     int i = 0;
 
-    while (str[i] != '\0'){
-        if (str[i] >= 'a' && str[i] <= 'z'){
-            str[i] -= 32;
+    while (str[i] != '\0') {
+        if (str[i] > '`' && str[i] < '{'){
+            str[i] = str[i] - ' ';
         }
         i++;
     }
-    return (str);
+    return str;
 }

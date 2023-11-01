@@ -1,19 +1,19 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
+** Untitled (Workspace)
 ** File description:
-** my_strlowcase
+** my_strlowcase.C
 */
 
 char *my_strlowcase(char *str)
 {
     int i = 0;
 
-    while (str[i] != '\0'){
-        if (str[i] >= 'A' && str[i] <= 'Z'){
-            str[i] += 32;
+    while (str[i] != '\0') {
+        if (str[i] > '@' && str[i] < '['){
+            str[i] = str[i] + ' ';
         }
         i++;
     }
-    return (str);
+    return str;
 }

@@ -1,16 +1,14 @@
 /*
 ** EPITECH PROJECT, 2023
-** c poll day04
+** Untitled (Workspace)
 ** File description:
-** my_swap
+** my_swap.c
 */
-#include <unistd.h>
 
 void my_swap(int *a, int *b)
 {
-    int c;
+    int ptr = *a;
 
-    c = *a;
     *a = *b;
-    *b = c;
+    *b = ptr;
 }

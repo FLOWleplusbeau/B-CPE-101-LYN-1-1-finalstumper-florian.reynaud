@@ -1,11 +1,11 @@
 /*
 ** EPITECH PROJECT, 2023
-** source
+** Untitled (Workspace)
 ** File description:
-** my_showmem
+** my_showmem.c
 */
 
 int my_showmem(char const *str, int size)
 {
-    return (0);
+    return 0;
 }

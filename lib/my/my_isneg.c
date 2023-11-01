@@ -1,15 +1,16 @@
 /*
 ** EPITECH PROJECT, 2023
-** source
+** Untitled (Workspace)
 ** File description:
-** my_isneg
+** my_isneq.c
 */
+
+#include <unistd.h>
 
 int my_isneg(int nb)
 {
-    if (nb < 0){
-        return (1);
-    } else {
-        return (0);
-    }
+    if (nb < 0)
+        my_putchar(78);
+    else
+        my_putchar(80);
 }

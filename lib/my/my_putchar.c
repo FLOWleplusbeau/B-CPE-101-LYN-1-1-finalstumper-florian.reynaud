@@ -1,12 +1,13 @@
 /*
 ** EPITECH PROJECT, 2023
-** source
+** Untitled (Workspace)
 ** File description:
-** my_putchar
+** my_putchar.c
 */
+
 #include <unistd.h>
 
-void my_putchar(char c)
+void my_put_char(char c)
 {
     write(1, &c, 1);
 }

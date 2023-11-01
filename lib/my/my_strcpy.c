@@ -1,18 +1,18 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
+** Untitled (Workspace)
 ** File description:
-** my_strcpy
+** my_strcpy.c
 */
 
-char *my_strcpy(char *dest, char const *src)
+void *my_strcpy(char *dest, char const *src)
 {
-    int i = 0;
+    int n = 0;
 
-    while (src[i] != '\0'){
-        dest[i] = src[i];
-        i++;
+    while (src[n] != '\0') {
+        dest[n] = src[n];
+        n++;
     }
-    dest[i] = '\0';
+    dest[n] = '\0';
     return (dest);
 }

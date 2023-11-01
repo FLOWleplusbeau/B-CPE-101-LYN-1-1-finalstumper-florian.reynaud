@@ -1,22 +1,19 @@
 /*
 ** EPITECH PROJECT, 2023
-** source
+** Untitled (Workspace)
 ** File description:
-** my_is_prime
+** my_is_prime.c
 */
 
 int my_is_prime(int nb)
 {
-    int divider;
-    int is_prime = 1;
-
-    if (nb <= 0 || nb == 1) {
-        return (0);
+    if (nb == 2)
+        return 1;
+    if (nb <= 0 || nb == 1 || nb % 2 == 0)
+        return 0;
+    for (int i = 3; i < nb ; i = i + 2){
+        if (nb % i == 0)
+            return 0;
     }
-    for (divider = 2; divider < nb; divider++) {
-        if (nb % divider == 0) {
-            is_prime = 0;
-        }
-    }
-    return (is_prime);
+    return 1;
 }
