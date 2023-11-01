@@ -1,25 +1,32 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** source
 ** File description:
-** my_put_nbr.c
+** my_put_nbr
 */
+#include <unistd.h>
+
+static void print_number(char c)
+{
+    write(1, &c, 1);
+}
 
 int my_put_nbr(int nb)
 {
-    int d = '0';
+    char c = '0';
 
     if (nb < 0){
-        my_putchar('-');
-        nb = -nb;
+        write(1, "-", 1);
+        nb = nb * -1;
     }
     while (nb % 10 != 0){
-        nb = nb - 1;
-        d = d + 1;
+        nb--;
+        c++;
     }
-    nb = nb / 10;
+    nb /= 10;
     if (nb != 0){
         my_put_nbr(nb);
     }
-    my_putchar(d);
+    write(1, &c, 1);
+    return (0);
 }

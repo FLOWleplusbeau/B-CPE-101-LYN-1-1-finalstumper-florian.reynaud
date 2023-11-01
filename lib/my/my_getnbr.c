@@ -1,46 +1,67 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** B-CPE-100-LYN-1-1-cpoolday04-florian.reynaud
 ** File description:
-** my_getnbr.c
+** my_getnbr
 */
+#include <unistd.h>
+#include <stdio.h>
+#include <limits.h>
 
-int getnbr_if(int a, int b, int c)
+static int nbr_detector(char c)
 {
-    if ((a > 214748364 || (a == 214748364 && b > 7)) && c == 1)
-        return 0;
-    if ((a > 214748364 || (a == 214748364 && b > 8)) && c == -1)
-        return 0;
-    return 1;
+    if (c >= '0' && c <= '9') {
+        return (1);
+    }
+    return (0);
 }
 
-int back(int fnd_nbr, int c, int a)
+static int operator_detector(char c)
 {
-    if (!fnd_nbr)
-        return 0;
-    return a * c;
+    if (c == '-' || c == '+'){
+        return (1);
+    }
+    return (0);
+}
+
+static int check_exceed_max_value(int *n, int neg_multiplier)
+{
+    if (*n > 0 && neg_multiplier < 0) {
+        return (0);
+    } else if (*n < 0 && neg_multiplier > 0) {
+        return (0);
+    } else {
+        return (*n);
+    }
+}
+
+static void test_neg(int i, char const *str, int *neg_multiplier)
+{
+    if (str[i] == '-'){
+        *neg_multiplier *= -1;
+    }
 }
 
 int my_getnbr(char const *str)
 {
     int i = 0;
-    int c = 1;
-    int a = 0;
-    int fnd_nbr = 0;
-    int b;
+    int nbr = 0;
+    int neg_multiplier = 1;
 
-    while (str[i] != '\0' && (str[i] < '0' || str[i] > '9')) {
-        if (str[i] == '-')
-            c = -c;
+    while (operator_detector(str[i])){
+        test_neg(i, str, &neg_multiplier);
         i++;
     }
-    while (str[i] >= '0' && str[i] <= '9') {
-        b = str[i] - '0';
-        if (getnbr_if(a, b, c) == 0)
-            return 0;
-        a = a * 10 + b;
-        fnd_nbr = 1;
+    while (nbr_detector(str[i])){
+        if (nbr_detector(str[i])){
+            nbr += str[i] - 48;
+        }
+        if (nbr_detector(str[i + 1])){
+            nbr = nbr * 10;
+        } else {
+            nbr = nbr * neg_multiplier;
+            return (check_exceed_max_value(&nbr, neg_multiplier));
+        }
         i++;
     }
-    return back(fnd_nbr, c, a);
 }

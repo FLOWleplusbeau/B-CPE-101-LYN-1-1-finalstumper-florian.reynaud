@@ -1,17 +1,43 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
 ** File description:
-** my_revstr.c
+** my_revstr
 */
+
+static int my_strlen2(char const *str)
+{
+    int i = 0;
+
+    while (str[i] != '\0') {
+        i++;
+    }
+    return (i);
+}
+
+static void my_swap2(char *a, char *b)
+{
+    char c;
+
+    c = *a;
+    *a = *b;
+    *b = c;
+}
 
 char *my_revstr(char *str)
 {
-    int x = my_strlen(str);
+    int len = my_strlen2(str);
+    int range = len / 2;
+    int i = 0;
+    char *ptr1;
+    char *ptr2;
 
-    for (int z = 0; z < x / 2 ; z++){
-        my_swap(&str[z], &str[x - z - 1]);
+    len -= 1;
+    while (i < range){
+        ptr1 = &str[i];
+        ptr2 = &str[len - i];
+        my_swap2(ptr1, ptr2);
+        i++;
     }
-    str[x] = '\0';
     return (str);
 }

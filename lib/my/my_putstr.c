@@ -1,16 +1,14 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** c poll day04
 ** File description:
-** my_putstr.c
+** my_putstr
 */
+#include <unistd.h>
 
-int my_putstr(char const *str )
+int my_putstr(char const *str)
 {
-    int b = 0;
-
-    while (str[b] != '\0') {
-        my_putchar(str[b]);
-        b = b +1;
+    for (int i = 0; str[i] != '\0'; i++) {
+        write(1, &str[i], 1);
     }
 }

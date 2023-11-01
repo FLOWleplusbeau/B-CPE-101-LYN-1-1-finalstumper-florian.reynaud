@@ -1,16 +1,17 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** B-CPE-100-LYN-1-1-cpoolday04-florian.reynaud
 ** File description:
-** my_strlen.c
+** my_strlen
 */
+#include <unistd.h>
 
 int my_strlen(char const *str)
 {
-    int b;
+    int i = 0;
 
-    while (str[b] != '\0') {
-        b = b + 1;
+    while (str[i] != '\0') {
+        i++;
     }
-    return (b);
+    return (i);
 }

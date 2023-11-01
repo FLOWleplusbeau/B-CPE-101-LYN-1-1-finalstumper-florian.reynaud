@@ -1,29 +1,20 @@
 ##
 ## EPITECH PROJECT, 2023
-## Untitled (Workspace)
+## Final Stumper
 ## File description:
 ## Makefile
 ##
 
-SRC	=	my_printf.c \
-		main.c
-
-OBJ	=	$(SRC:.c=.o)
-
-NAME	=	my_printf
-
-all: $(NAME)
-
-$(NAME): $(OBJ)
-	make -C lib/printf
-	gcc $(OBJ) -o $(NAME) -L lib/my -lmy -i/include
+all:
+	make --file lib/my/Makefile build
+	gcc -o rush3 src/main.c src/rush3.c -Llib/my -lmy
+	make --file lib/my/Makefile clean
 
 clean:
-	rm -f $(OBJ) *.o
+	make --file lib/my/Makefile clean
 
-fclean: clean
-	rm -f $(NAME)
+fclean:
+	make --file lib/my/Makefile fclean
+	rm -f rush3
 
-re: fclean all
-
-.PHONY: all clean fclean re
+re:	fclean	all

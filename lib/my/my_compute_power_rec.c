@@ -1,17 +1,20 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** source
 ** File description:
-** my_compute_power_rec.c
+** my_compute_power_rec
 */
 
-int my_compute_power_rec( int nb , int power)
+int my_compute_power_rec(int nb, int p)
 {
-    if (power < 0 ){
-        return 0;
+    int power;
+
+    if (p == 0){
+        return (1);
     }
-    if (power == 0 || nb == 0) {
-        return 1;
+    if (p < 0){
+        return (0);
     }
-    return nb * my_compute_power_rec(nb, power - 1);
+    power = nb * my_compute_power_rec(nb, p - 1);
+    return (power);
 }

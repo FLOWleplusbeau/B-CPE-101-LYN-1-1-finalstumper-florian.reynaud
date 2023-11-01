@@ -1,23 +1,32 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
 ** File description:
-** my_strstr.c
+** my_strstr
 */
+
+static int test_same_str(char *str, int i, char const *to_find)
+{
+    int j = 0;
+
+    while (to_find[j] == '\0' || str[i + j] == to_find[j]){
+        if (to_find[j] == '\0'){
+            return (1);
+        }
+        j++;
+    }
+    return (0);
+}
 
 char *my_strstr(char *str, char const *to_find)
 {
-    int search_strlen = my_strlen(to_find);
-    int a = 0;
-    int b;
+    int i = 0;
 
-    while (str[a] != '\0'){
-        b = 0;
-        while (str[a + b] == to_find[b] && to_find[b] != '\0')
-            b++;
-            if (b == search_strlen)
-            return (&(str[1]));
-            a++;
+    while (str[i] != '\0') {
+        if (test_same_str(str, i, to_find)){
+            return (&str[i]);
+        }
+        i++;
     }
     return (0);
 }

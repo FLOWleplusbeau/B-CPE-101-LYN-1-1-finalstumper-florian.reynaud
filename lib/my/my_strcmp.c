@@ -1,19 +1,28 @@
 /*
 ** EPITECH PROJECT, 2023
-** Untitled (Workspace)
+** B-CPE-100-LYN-1-1-cpoolday06-florian.reynaud
 ** File description:
-** my_strcmp.c
+** my_strcmp
 */
 
 int my_strcmp(char const *s1, char const *s2)
 {
-    int n = 0;
+    int i = 0;
 
-    while (s1[n] == s2[n]){
-        if (s1[n] == '\0' || s2[n] == '\0'){
-            return (0);
+    while (s1[i] != '\0' && s2[i] != '\0'){
+        if (s1[i] > s2[i]){
+            return (1);
         }
-        n++;
+        if (s1[i] < s2[i]){
+            return (-1);
+        }
+        i++;
     }
-    return (s1[n] - s2[n]);
+    if (s1[i] == '\0' && s2[i] != '\0'){
+        return (-1);
+    } else if (s2[i] == '\0' && s1[i] != '\0'){
+        return (1);
+    } else {
+        return (0);
+    }
 }
